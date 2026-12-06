@@ -58,25 +58,43 @@ sequenceDiagram
 
 ---
 
-## 💻 CLI Usage & Quickstart
+## Step-by-Step Execution Guide
 
-### Installation
-```bash
-git clone https://github.com/gunjankumargaurav7350/agentic-ai-terraform-reviewer.git
-cd agentic-ai-terraform-reviewer
-pip install -r requirements.txt
-```
+### Prerequisites
+- **Python** `3.10+` (or **Docker** to run the packaged GitHub Action container)
 
-### Reviewing a Terraform Plan
-```bash
-python -m src.cli review --plan demo/sample_plan_high_risk.json
-```
-
-### Troubleshooting a Pipeline Failure
-```bash
-python -m src.cli troubleshoot --log demo/sample_pipeline_failure.log
-```
-
+### Execution Steps
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/gunjankumargaurav7350/agentic-ai-terraform-reviewer.git
+   cd agentic-ai-terraform-reviewer
+   ```
+2. **Set up Python virtual environment and install dependencies**
+   ```bash
+   python -m venv .venv
+   # Windows: .venv\Scripts\activate | Linux/macOS: source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+3. **Review the high-risk sample Terraform plan**
+   ```bash
+   python -m src.cli review --plan demo/sample_plan_high_risk.json
+   ```
+4. **Run log troubleshooter against the sample pipeline failure**
+   ```bash
+   python -m src.cli troubleshoot --log demo/sample_pipeline_failure.log
+   ```
+5. **Analyze your own live Terraform plan**
+   ```bash
+   terraform plan -out=tfplan
+   terraform show -json tfplan > plan.json
+   python -m src.cli review --plan plan.json
+   ```
+6. **(Optional) Build and run via Docker & CI/CD**
+   ```bash
+   docker build -t agentic-tf-reviewer .
+   docker run --rm -v "$PWD:/work" -w /work agentic-tf-reviewer review --plan demo/sample_plan_high_risk.json
+   ```
+   GitHub Actions usage is defined in [action.yml](./action.yml), [.github/workflows/agentic-review.yml](./.github/workflows/agentic-review.yml), and [azure-pipelines.yml](./azure-pipelines.yml).
 ---
 
 ## 📁 Repository Structure
