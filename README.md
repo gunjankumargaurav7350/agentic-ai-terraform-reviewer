@@ -5,7 +5,7 @@
 [![GitHub Action](https://img.shields.io/badge/GitHub%20Action-Marketplace%20Ready-success?style=for-the-badge&logo=githubactions)](https://github.com)
 [![DevSecOps](https://img.shields.io/badge/Shift--Left-Blast%20Radius%20Governance-orange?style=for-the-badge)](https://developer.hashicorp.com)
 
-An autonomous **Agentic AI platform** engineered to safeguard production cloud environments. Authored by **Gunjan Kumar Gaurav** (Senior Cloud & DevSecOps Consultant).
+An autonomous **Agentic AI platform** engineered to safeguard production cloud environments. Authored by **Gunjan Kumar Gaurav** (Cloud and DevOps Engineer).
 
 > 💡 **Why This Project Stands Out:**  
 > While traditional linters only look at syntax, **Agentic AI Terraform Reviewer** assesses true **infrastructure blast radius**, detects high-risk operational traps (destructive database/storage drops, `0.0.0.0/0` internet exposures), diagnoses obscure CI/CD failures, and enforces mandatory **Human-in-the-Loop Approval Gates** before applying changes to production.
@@ -120,5 +120,5 @@ sequenceDiagram
 
 ## 👤 Author
 **Gunjan Kumar Gaurav**  
-*Senior Cloud & DevSecOps Consultant*  
+*Cloud and DevOps Engineer*  
 [LinkedIn Profile](https://linkedin.com/in/gunjan-gaurav) • [GitHub](https://github.com/gunjankumargaurav7350)
